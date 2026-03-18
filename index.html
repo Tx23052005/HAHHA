@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔒 E2E Encrypted Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+  <div class="container">
+
+    <div id="login-screen" class="screen">
+      <div class="login-box">
+        <h1>🔒 E2E Encrypted Chat</h1>
+        <p class="subtitle">End-to-End Encrypted Messaging</p>
+
+        <div class="info-box">
+          <h3>🛡️ How It Works:</h3>
+          <ul>
+            <li>Messages are encrypted on YOUR device before sending</li>
+            <li>The server only sees meaningless ciphertext</li>
+            <li>Only users with the shared secret key can decrypt messages</li>
+            <li>Your secret key NEVER leaves your browser</li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label for="nickname-input">Nickname:</label>
+          <input type="text" id="nickname-input" placeholder="Enter your nickname" maxlength="20" />
+        </div>
+
+        <div class="form-group">
+          <label for="secret-key-input">Shared Secret Key:</label>
+          <input type="password" id="secret-key-input" placeholder="Enter shared secret key" />
+          <small>⚠️ Both users must use the SAME key to communicate</small>
+        </div>
+
+        <button id="join-btn" class="btn-primary">Join Chat</button>
+
+        <div class="warning-box">
+          <strong>⚠️ Security Notice:</strong> Share your secret key through a secure channel (not in this chat!).
+          For testing on the same network, both users should agree on a key beforehand.
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-screen" class="screen hidden">
+      <div class="chat-container">
+        <div class="chat-header">
+          <div>
+            <h2>🔒 Encrypted Chat</h2>
+            <p class="user-info">Logged in as: <strong id="current-user"></strong></p>
+          </div>
+          <button id="logout-btn" class="btn-logout">Logout</button>
+        </div>
+
+        <div id="messages-container" class="messages-container"></div>
+
+        <div class="input-container">
+          <input type="text" id="message-input" placeholder="Type your message..." maxlength="500" />
+          <button id="send-btn" class="btn-send">Send</button>
+        </div>
+
+        <div class="encryption-status">
+          <span class="status-indicator"></span>
+          <span>All messages are AES-256 encrypted</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

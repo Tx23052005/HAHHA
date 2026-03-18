@@ -1,0 +1,18 @@
+{
+  "name": "encrypted-chat",
+  "version": "1.0.0",
+  "description": "End-to-End Encrypted Chat Application",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chat", "encryption", "e2e", "websocket"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1"
+  }
+}
